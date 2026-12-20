@@ -52,6 +52,7 @@ p{margin:0;max-width:60ch;text-align:center;font-size:.95rem}
 </g>
 <g id="s2"></g>
 <g id="s3"></g>
+<g id="s4"></g>
 <rect width="800" height="450" fill="url(#vig)" pointer-events="none"/>
 <g id="ov"></g>
 <rect id="fade" width="800" height="450" fill="#000" opacity="0" pointer-events="none"/>
@@ -210,7 +211,7 @@ function bubble(x,y,w,txt,sz,par){const g=el('g',{opacity:0},par||scene);
   el('path',{d:`M${x-6} ${y+3} L${x} ${y+16} L${x+8} ${y+3}Z`,fill:'#fff',stroke:'#222','stroke-width':2},g);el('rect',{x:x-8,y:y+1,width:18,height:4,fill:'#fff'},g);
   el('text',{x,y:y-8,'text-anchor':'middle','font-size':sz||17,'font-weight':800,fill:'#222','font-family':FONT},g).textContent=txt;return g}
 const bJ=bubble(580,222,170,'HAROLD!!!'),bH=bubble(220,222,170,'Oops… sorry!'),bJ2=bubble(580,222,110,'Oops!'),bR=bubble(400,232,130,'WAAAH!'),bD=bubble(325,322,84,'WOOF!',15),bT=bubble(0,176,150,'THENGA!',22),bG=bubble(0,222,190,'WHO HIT MY SISTER?!',15),bG2=bubble(0,222,150,'COME BACK!',16);
-const bS=bubble(400,232,150,'MY SNACK!',17);
+const bS=bubble(400,232,150,'MY SNACK!',17),bGo=bubble(220,222,140,'GOAAAL!!',20);
 // scene two: the street (flat 2D)
 const s2o=document.getElementById('s2'),s3o=document.getElementById('s3'),svgEl=document.getElementById('s'),fadeR=document.getElementById('fade');s2o.style.display='none';s3o.style.display='none';
 const s2=el('g',{},s2o),s3=el('g',{},s3o),LY=[0,1,2,3].map(()=>el('g',{},s2));let cur=0;
@@ -234,6 +235,12 @@ E('text',{x:125,y:231,'text-anchor':'middle','font-size':19,'font-weight':900,fi
 [['#2a6fd6',28],['#e8352b',172]].forEach(([c,x])=>E('rect',{x,y:262,width:56,height:76,fill:c,stroke:'#fff','stroke-width':2}));
 E('rect',{x:100,y:298,width:50,height:66,fill:'#2b1218'});E('circle',{cx:140,cy:332,r:3,fill:'#ffd400'});
 const bulbs=[];for(let i=0;i<9;i++)bulbs.push(E('circle',{cx:40+i*22.5,cy:250,r:3.5,fill:'#fff3a0'}));
+E('polygon',{points:'4,178 246,178 232,150 20,150',fill:'#a0482f'});
+for(let k=1;k<3;k++)E('line',{x1:8,y1:150+k*9.3,x2:242,y2:150+k*9.3,stroke:'rgba(0,0,0,.2)','stroke-width':1.5});
+E('ellipse',{cx:72,cy:166,rx:12,ry:4.2,fill:'#5a2a1c'});E('ellipse',{cx:72,cy:166,rx:9,ry:3,fill:'#060306'});
+const roofBall=E('g',{});el('circle',{r:9,fill:'url(#bgrad)',stroke:'#222','stroke-width':1},roofBall);el('path',{d:'M0 -4 L4 -1.3 L2.7 3.3 L-2.7 3.3 L-4 -1.3Z',fill:'#222'},roofBall);
+const roofMk=monkey();LY[2].appendChild(roofMk);
+const roofB=bubble(0,0,92,'OOH OOH!',14,LY[2]);
 const bike2=bike.g.cloneNode(true);s2.appendChild(bike2);const bw2=[bike2.children[0].firstElementChild,bike2.children[1].firstElementChild];
 const AM=(()=>{const g=el('g',{},s2),o={g},skin='#b98a64';el('ellipse',{cx:0,cy:2,rx:30,ry:6,fill:'rgba(0,0,0,.25)'},g);el('ellipse',{cx:0,cy:-85,rx:48,ry:105,fill:'rgba(255,225,110,.28)'},g);
   const b=el('g',{transform:'rotate(3)'},g);
@@ -267,7 +274,7 @@ const dust=[0,1,2].map(()=>E('circle',{r:6,fill:'#d6d6d6',opacity:0}));
 const B2={am:bubble(0,186,196,'EEEE PILLERE!',17,s2),h:bubble(0,185,92,'WAAAH!',16,s2),j:bubble(0,185,100,'HUHUHU!',16,s2),si:bubble(0,188,110,'STOP IT!',17,s2),jo:bubble(0,176,90,'STOP!',17,s2),ci:bubble(0,188,300,'COME, LET’S GO TO THE CINEMA!',15,s2),yay:bubble(440,150,110,'YAAAY!',19,s2),hm:bubble(0,186,90,'HMPH!',16,s2)};
 function scene2(t){
   const on=t>=30&&t<50;cam.style.display=t<30?'':'none';document.getElementById('bg').style.display=t<30?'':'none';s2o.style.display=on?'':'none';s3o.style.display=t>=50?'':'none';
-  const fo=x=>t>=x-.6&&t<x?(t-x+.6)/.6:t>=x&&t<x+.5?1-(t-x)/.5:0;fadeR.setAttribute('opacity',Math.max(t>=65.2?(t-65.2)/.8:0,t<.4?1-t/.4:0));
+  const fo=x=>t>=x-.6&&t<x?(t-x+.6)/.6:t>=x&&t<x+.5?1-(t-x)/.5:0;fadeR.setAttribute('opacity',Math.max(t>=69.2?(t-69.2)/.8:0,t<.4?1-t/.4:0));
   svgEl.style.transform=`rotateY(${Math.sin(t*.45)*5}deg) rotateX(${3+Math.sin(t*.31)*2}deg)`;
   if(t>=50){scene3(t-50);return}
   if(!on)return;
@@ -280,6 +287,9 @@ function scene2(t){
   [.1,.3,.6,1].forEach((f,i)=>LY[i].setAttribute('transform',`translate(${(cx-400)*(1-f)},${(cy-225)*(1-f)*.6})`));
   bulbs.forEach((b,i)=>b.setAttribute('fill',(Math.floor(t*4)+i)%2?'#fff3a0':'#ff9a3c'));
   pud.forEach((e,i)=>{const q=(t*.8+i*.41)%1;e.setAttribute('rx',2+q*pudR[i]*.6);e.setAttribute('ry',1+q*pudR[i]*.12);e.setAttribute('opacity',1-q)});
+  const rk=Math.max(0,Math.sin(t*2.2));roofBall.setAttribute('transform',`translate(${100+rk*5},162) rotate(${Math.sin(t*2.2)*20})`);
+  roofMk.setAttribute('transform',`translate(${140-rk*6},${158-Math.abs(Math.sin(t*5))*2}) scale(.75)`);
+  roofB.setAttribute('transform','translate(150,126)');roofB.setAttribute('opacity',ts>=16&&ts<19.6?1:0);
   // bike, boys
   const bx2=380+570*(1-cl(ts,0,2.3))**2-(ts>16.5?45*(ts-16.5):0),ride=ts<2.3||ts>16.5,sp=ride?Math.sin(t*14)*30:0;
   bike2.setAttribute('transform',`translate(${bx2},400) scale(-1.4,1.4)`);bw2.forEach(w=>w.setAttribute('transform',`rotate(${(950-bx2)/39*57.3})`));
@@ -327,7 +337,7 @@ function scene2(t){
     const vis=u>.8&&ts>=8.6&&ts<12.4&&[ks,ks-1].some(k=>k>=0&&ORD[k%5]===i&&ts<8.6+.5*k+1);
     o.bb.setAttribute('transform',`translate(${x},0)`);o.bb.setAttribute('opacity',vis?1:0)});
 }
-const K2=[[0,1.15,700,300,-2],[2.3,1.3,450,300,2],[3.2,1.6,300,260,-2],[4.6,1.8,320,270,3],[6.5,1.5,380,270,-3],[8.5,1.2,560,300,2],[10.5,1.5,620,290,-2],[12.2,1.4,640,280,2],[14,1.3,500,280,-1],[16.5,1.2,400,290,1],[20,1.15,300,300,0]];
+const K2=[[0,1.15,700,300,-2],[2.3,1.3,450,300,2],[3.2,1.6,300,260,-2],[4.6,1.8,320,270,3],[6.5,1.5,380,270,-3],[8.5,1.2,560,300,2],[10.5,1.5,620,290,-2],[12.2,1.4,640,280,2],[14,1.3,500,280,-1],[15.2,1.3,300,270,0],[16.6,2.1,115,175,0],[18.8,2.1,115,175,0],[20,1.6,200,260,0]];
 // scene three: the cinema hall in perspective
 const MAL=`'Noto Sans Malayalam','Nirmala UI','Manjari','Kartika',system-ui,sans-serif`;
 if(document.fonts)document.fonts.load('900 40px Noto Sans Malayalam','അതിമനോഹരം');
@@ -395,8 +405,40 @@ function fightAnim(ts){
   const ph=Math.floor(ts*2.2)%2,on=ts>=7&&ts<14.5;kb1.setAttribute('opacity',on&&!ph?1:0);kb2.setAttribute('opacity',on&&ph?1:0);
   const rs=cl(ts,9.8,10.2)*(1-cl(ts,12.3,12.7));pc3.forEach(c=>c.setAttribute('transform',`translate(40,${-28-64*rs})`));
 }
+// the hole above Harold's seat, the monkey and the falling ball
+const HX=190;
+const shaftC=T('polygon',{points:`${HX-7},28 ${HX+7},28 ${HX+36},336 ${HX-36},336`,fill:'rgba(255,238,160,.22)',opacity:0});
+T('ellipse',{cx:HX,cy:24,rx:18,ry:6.5,fill:'#6b5a46'});T('ellipse',{cx:HX,cy:24,rx:14,ry:4.8,fill:'#fff6c8'});
+const glowC=el('ellipse',{cx:0,cy:-30,rx:62,ry:72,fill:'#ffd24d',opacity:.3});S[0].g.insertBefore(glowC,S[0].g.firstChild);
+T('rect',{x:-41,y:-32,width:82,height:70,rx:13,fill:'none',stroke:'#ffd24d','stroke-width':4},S[0].g);
+const mpC=T('g',{opacity:0});
+[-16,16].forEach(x=>T('circle',{cx:x,cy:-6,r:5,fill:'#8b5a2b'},mpC));
+T('circle',{r:11,fill:'#8b5a2b'},mpC);[-10,10].forEach(x=>T('circle',{cx:x,cy:-3,r:5,fill:'#c89a6a'},mpC));T('ellipse',{cy:2,rx:7,ry:6,fill:'#e8c9a0'},mpC);
+T('circle',{cx:-3,cy:0,r:1.3,fill:'#111'},mpC);T('circle',{cx:3,cy:0,r:1.3,fill:'#111'},mpC);T('path',{d:'M-2.5 5 Q0 7 2.5 5',stroke:'#111',fill:'none','stroke-width':1},mpC);
+const dballC=T('g',{opacity:0});T('circle',{r:11,fill:'url(#bgrad)',stroke:'#222','stroke-width':1.5},dballC);T('path',{d:'M0 -5 L5 -1.6 L3.4 4 L-3.4 4 L-5 -1.6Z',fill:'#222'},dballC);
+const splC=Array.from({length:8},()=>T('circle',{r:3,fill:'#2a6fd6',opacity:0}));
+const bonkC=T('text',{x:HX,y:236,'text-anchor':'middle','font-size':28,'font-weight':900,fill:'#ffd400',stroke:'#c0392b','stroke-width':1.2,'font-family':FONT,opacity:0});bonkC.textContent='BONK!';
+const finC=T('text',{x:400,y:205,'text-anchor':'middle','font-size':54,'font-weight':900,fill:'#ffd24d',stroke:'#7a4a00','stroke-width':2,'font-family':FONT,opacity:0});finC.textContent='THE END';
+const bAh=bubble(HX,218,170,'AAAH! MY HEAD!',16,s3),bJh=bubble(275,218,120,'HAHAHA!',17,s3),bTh=bubble(HX,218,120,'THENGA!',19,s3),bMk=bubble(HX+58,62,88,'OOH OOH!',14,s3);
+function climax(ts){
+  const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))),lit=cl(ts,10.8,11.4)*(1-cl(ts,15.5,16.5));
+  shaftC.setAttribute('opacity',lit*(.7+.3*Math.sin(ts*8)));glowC.setAttribute('opacity',.25+.15*Math.sin(ts*5)+.2*lit);
+  const pk=cl(ts,12.2,12.7)*(1-cl(ts,13.4,13.8));mpC.setAttribute('opacity',pk>0?1:0);mpC.setAttribute('transform',`translate(${HX},${34-(1-pk)*16}) scale(1.15)`);
+  bMk.setAttribute('opacity',ts>=12.7&&ts<13.6?1:0);
+  const u=cl(ts,13.3,14.05);let bx=HX,by=24,bo=0,bs=.9;
+  if(ts>=12.7&&ts<13.3){const w=(ts-12.7)/.6;bx=HX+10-10*w;bo=1;bs=.5+.4*w}
+  else if(ts>=13.3&&ts<14.05){by=24+222*u*u;bo=1}
+  else if(ts>=14.05){const v=cl(ts,14.05,14.9);bx=HX+45*v;by=246+40*v-4*70*v*(1-v);bo=1}
+  dballC.setAttribute('transform',`translate(${bx},${by}) scale(${bs}) rotate(${ts*400})`);dballC.setAttribute('opacity',bo);
+  bonkC.setAttribute('opacity',ts>=14.05&&ts<14.7?1:0);
+  if(ts>=14.05&&ts<17.6){S[0].head.setAttribute('transform',`translate(0,-76) rotate(${Math.sin(ts*18)*10}) scale(1,${.75+.25*cl(ts,14.05,14.4)})`);S[0].arms.forEach((a,k)=>{a.setAttribute('opacity',1);a.setAttribute('transform',`translate(${k?34:-34},-40) rotate(${Math.sin(ts*14+k)*14})`)})}
+  const sp=cl(ts,14.05,14.7);pc3[0].setAttribute('transform',`translate(40,${-28-70*Math.sin(Math.PI*sp)})`);
+  splC.forEach((c,i)=>{const w=cl(ts,14.15,14.95);c.setAttribute('cx',214+(i-3.5)*9*w);c.setAttribute('cy',270-50*Math.sin(Math.PI*w)+30*w*w);c.setAttribute('opacity',w>0&&w<1?1-w:0)});
+  bAh.setAttribute('opacity',ts>=14.2&&ts<16?1:0);bTh.setAttribute('opacity',ts>=16.1&&ts<17.8?1:0);bJh.setAttribute('opacity',ts>=14.4&&ts<16.8?1:0);
+  finC.setAttribute('opacity',cl(ts,17.9,18.5));
+}
 const B3={w:bubble(190,218,100,'WOW!',18,s3),a:bubble(160,293,130,'ADIPOLI!',18,s3),r:bubble(360,218,210,'ATHIMANOHARAM!',16,s3),s:bubble(320,293,100,'SHHH!',18,s3)};
-const K3=[[0,1,400,225,0],[3,1.2,400,150,-1],[6,1.1,400,190,1],[9,1.55,330,285,-2],[12,1.55,450,285,2],[14.5,1.1,400,225,0],[16,1,400,225,0]];
+const K3=[[0,1,400,225,0],[3,1.2,400,150,-1],[6,1.1,400,190,1],[9,1.55,330,285,-2],[11,1.5,420,290,2],[11.6,1.35,200,160,0],[14.6,1.5,205,200,0],[16.5,1.3,260,230,0],[18,1.1,400,225,0],[20,1.05,400,225,0]];
 function scene3(ts){
   const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
   let ci=0;while(ci<K3.length-2&&ts>=K3[ci+1][0])ci++;
@@ -417,7 +459,7 @@ function scene3(ts){
   phone.setAttribute('fill',Math.floor(ts*3)%2?'#bfe9ff':'#e6f6ff');
   pop.forEach((c,i)=>{const o=S[i%6],q=(ts*1.5+i*.37)%1;c.setAttribute('cx',o.x+Math.sin(i*3)*12);c.setAttribute('cy',o.y-110*o.s-Math.sin(q*Math.PI)*40);c.setAttribute('opacity',ts>=6.5&&ts<13?Math.sin(q*Math.PI):0)});
   B3.w.setAttribute('opacity',ts>=6.6&&ts<8.2?1:0);B3.a.setAttribute('opacity',ts>=8.4&&ts<10?1:0);B3.r.setAttribute('opacity',ts>=10.2&&ts<12.2?1:0);B3.s.setAttribute('opacity',ts>=12.4&&ts<14?1:0);
-  fightAnim(ts);
+  fightAnim(ts);climax(ts);
 }
 // transitions: the ball becomes the bike tyre, theatre curtains close and open
 const clp=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a))),ov=document.getElementById('ov');
@@ -440,6 +482,105 @@ function trans(t){
   const cc=t>=48.9&&t<49.8?(t-48.9)/.9:t>=49.8&&t<50.2?1:t>=50.2&&t<51.1?1-(t-50.2)/.9:0;
   cuG[0].setAttribute('transform',`translate(${-404+404*cc},0)`);cuG[1].setAttribute('transform',`translate(${800-404*cc},0)`);
 }
+// captions
+const capG=el('g',{opacity:0},ov);el('rect',{x:90,y:398,width:620,height:36,rx:9,fill:'rgba(0,0,0,.75)'},capG);
+const capT=el('text',{x:400,y:422,'text-anchor':'middle','font-size':16,'font-weight':700,fill:'#ffe9a8','font-family':FONT},capG);
+let capCur='';function setCap(x){if(x!==capCur){capCur=x;capT.textContent=x;capG.setAttribute('opacity',x?1:0)}}
+function captionFor(t){const ts=t-30,t3=t-50;let x='';
+  if(t>=7.4&&t<9.1)x='Harold kicks the ball right over the big wall…';
+  else if(ts>=15.2&&ts<18.2)x='Look up: on the cinema roof… the ball, a monkey, and a small hole!';
+  else if(ts>=18.2&&ts<19.8)x='That hole is right above Harold’s seat inside!';
+  else if(t3>=5.8&&t3<7.4)x='Now showing: ATHIMANOHARAM';
+  else if(t3>=10.6&&t3<11.9)x='Look up! The hole is right above Harold’s seat…';
+  else if(t3>=11.9&&t3<14.05)x='Here it comes…!';
+  else if(t3>=14.05&&t3<16.2)x='BONK! Right on Harold’s head!';
+  setCap(x)}
+// the ball's trip: over the wall, onto the roof of RAAGAM CINEMAS, and stuck
+const CUT_A=9.1,CUT_D=5.6;
+const s4=document.getElementById('s4');s4.style.display='none';
+const w4=el('g',{},s4),Q=(t,a,p)=>el(t,a,p||w4);
+Q('rect',{x:-700,y:-700,width:2200,height:1300,fill:'url(#sky)'});Q('circle',{cx:690,cy:70,r:30,fill:'#ffd95a'});
+[[90,70,1.3],[420,40,1],[650,110,1.1]].forEach(([x,y,k])=>{const g=Q('g',{transform:`translate(${x},${y}) scale(${k})`});[[0,0,34,13],[-24,5,22,10],[26,5,24,10],[4,-9,20,12]].forEach(([cx,cy,rx,ry])=>Q('ellipse',{cx,cy,rx,ry,fill:'#fff',opacity:.95},g))});
+Q('path',{d:'M-300 330 Q-100 250 120 320 Q300 260 520 330 Q700 270 900 320 L900 460 L-300 460Z',fill:'#8fc79a'});
+Q('rect',{x:200,y:206,width:540,height:400,fill:'#7a2230'});
+for(let r=0;r<3;r++)for(let c=0;c<6;c++)Q('rect',{x:235+c*85,y:240+r*55,width:36,height:30,rx:3,fill:'#2b1218',stroke:'#c9a24a','stroke-width':2});
+Q('polygon',{points:'180,208 760,208 726,166 214,166',fill:'#a0482f'});
+for(let k=1;k<4;k++)Q('line',{x1:205,y1:166+k*10.5,x2:735,y2:166+k*10.5,stroke:'rgba(0,0,0,.18)','stroke-width':2});
+Q('rect',{x:180,y:208,width:580,height:14,fill:'#4d1520'});
+Q('ellipse',{cx:330,cy:192,rx:15,ry:5,fill:'#5a2a1c'});Q('ellipse',{cx:330,cy:192,rx:11,ry:3.6,fill:'#060306'});
+Q('rect',{x:301,y:150,width:12,height:46,fill:'#444'});Q('rect',{x:628,y:150,width:12,height:46,fill:'#444'});
+const board=Q('g',{});
+Q('rect',{x:300,y:70,width:360,height:84,rx:8,fill:'#161616',stroke:'#ffd400','stroke-width':4},board);
+Q('text',{x:480,y:124,'text-anchor':'middle','font-size':38,'font-weight':900,fill:'#ffd400','font-family':FONT,textLength:318,lengthAdjust:'spacingAndGlyphs'},board).textContent='RAAGAM CINEMAS';
+const bulbs4=[];for(let i=0;i<12;i++){bulbs4.push(Q('circle',{cx:316+i*30,cy:79,r:3.5,fill:'#fff3a0'},board));bulbs4.push(Q('circle',{cx:316+i*30,cy:146,r:3.5,fill:'#fff3a0'},board))}
+const pig=Q('g',{});Q('ellipse',{rx:11,ry:7,fill:'#9aa3ad'},pig);Q('circle',{cx:-10,cy:-5,r:5,fill:'#9aa3ad'},pig);Q('path',{d:'M-15 -5 L-21 -3 L-15 -2Z',fill:'#f5a623'},pig);Q('circle',{cx:-11,cy:-6,r:1,fill:'#111'},pig);Q('path',{d:'M6 -2 L16 2 L6 4Z',fill:'#7d858f'},pig);
+Q('rect',{x:-700,y:362,width:2200,height:300,fill:'url(#brick)'});Q('rect',{x:-700,y:352,width:2200,height:14,fill:'#8a3b28'});
+const ball4=Q('g',{});Q('circle',{r:14,fill:'url(#bgrad)',stroke:'#222','stroke-width':1.5},ball4);Q('path',{d:'M0 -6 L6 -2 L4 5 L-4 5 L-6 -2Z',fill:'#222'},ball4);
+const speed4=[0,1,2].map(()=>Q('line',{stroke:'#fff','stroke-width':3,'stroke-linecap':'round'}));
+const mk4=monkey();w4.appendChild(mk4);mk4.setAttribute('opacity',0);
+const thud=Q('text',{'text-anchor':'middle','font-size':26,'font-weight':900,fill:'#e8352b',stroke:'#fff','stroke-width':1,'font-family':FONT,opacity:0});thud.textContent='THUD!';
+const stuck=Q('text',{'text-anchor':'middle','font-size':20,'font-weight':900,fill:'#e8352b',stroke:'#fff','stroke-width':1,'font-family':FONT,opacity:0});stuck.textContent='STUCK!';
+const cb1=bubble(0,0,76,'COO?!',16,w4),cb2=bubble(0,0,84,'OOH?',16,w4);
+const fl4=el('rect',{width:800,height:450,fill:'#fff',opacity:0,'pointer-events':'none'},s4);
+const K4=[[0,1.5,130,390],[1,1.15,360,250],[1.9,1.25,540,200],[2.9,1.35,590,175],[3.6,.9,430,230],[4.4,1,450,150],[5.6,3.4,470,112],[9,3.4,470,112]];
+function cutaway(cs){
+  const on=cs>=0;s4.style.display=on?'':'none';if(!on)return;
+  const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
+  let i=0;while(i<K4.length-2&&cs>=K4[i+1][0])i++;
+  const a=K4[i],b=K4[i+1],e0=cl(cs,a[0],b[0]),e=e0*e0*(3-2*e0),m=j=>a[j]+(b[j]-a[j])*e;
+  const shk=cs>=1.9&&cs<2.3?Math.sin(cs*90)*5*(1-(cs-1.9)/.4):0;
+  w4.setAttribute('transform',`translate(${400+shk},225) scale(${m(1)}) translate(${-m(2)},${-m(3)})`);
+  let x,y,rot;
+  if(cs<1.9){const u=cs/1.9;x=60+500*u;y=440+(184-440)*u-4*230*u*(1-u);rot=u*720}
+  else if(cs<2.2){const u=(cs-1.9)/.3;x=560+25*u;y=184-26*4*u*(1-u);rot=720+u*90}
+  else if(cs<2.9){const u=(cs-2.2)/.7,e2=1-(1-u)*(1-u);x=585+27*e2;y=184;rot=810+e2*140}
+  else{const q=cs-2.9,d=Math.exp(-q*3)*Math.sin(q*22);x=612-3*d;y=184;rot=950-40*d}
+  ball4.setAttribute('transform',`translate(${x},${y}) rotate(${rot})`);
+  speed4.forEach((l,k)=>{l.setAttribute('x1',x-40);l.setAttribute('y1',y+(k-1)*9+10);l.setAttribute('x2',x-18);l.setAttribute('y2',y+(k-1)*9+4);l.setAttribute('opacity',cs<1.85?.8:0)});
+  thud.setAttribute('x',560);thud.setAttribute('y',150);thud.setAttribute('opacity',cs>=1.9&&cs<2.5?1:0);
+  const q2=Math.max(0,cs-2.9),wob=cs>=2.9?Math.exp(-q2*3)*Math.sin(q2*25)*4:0;
+  board.setAttribute('transform',`rotate(${wob},480,154)`);
+  bulbs4.forEach((bb,k)=>bb.setAttribute('fill',cs>=2.9&&cs<3.6?((Math.floor(cs*14)+k)%2?'#fff3a0':'#333'):((Math.floor(cs*4)+k)%2?'#fff3a0':'#ff9a3c')));
+  const px=590+(cs>=2.9?q2*70:0),py=cs>=2.9?62+q2*q2*420:62,pr=cs>=2.9?q2*500:0;
+  pig.setAttribute('transform',`translate(${px},${py}) rotate(${pr})`);pig.setAttribute('opacity',1);
+  cb1.setAttribute('transform',`translate(700,112)`);cb1.setAttribute('opacity',cs>=3&&cs<4.2?1:0);
+  const mp=cl(cs,3.2,4.1);mk4.setAttribute('opacity',mp>0?1:0);mk4.setAttribute('transform',`translate(${400+170*mp},${172-Math.abs(Math.sin(cs*14))*(mp<1?5:0)}) scale(.8)`);
+  cb2.setAttribute('transform',`translate(${400+170*mp},134)`);cb2.setAttribute('opacity',cs>=4&&cs<5.2?1:0);
+  stuck.setAttribute('x',612);stuck.setAttribute('y',236+Math.sin(cs*10)*2);stuck.setAttribute('opacity',cs>=3.1&&cs<4.6?1:0);
+  fl4.setAttribute('fill','#fff');fl4.setAttribute('opacity',Math.max(cs<.25?1-cs/.25:0,cl(cs,CUT_D-.35,CUT_D)));
+  setCap(cs<1.8?'Harold’s kick sends the ball sailing over the big wall…':cs<3.1?'…and it lands on the roof of RAAGAM CINEMAS!':cs<4.5?'It’s stuck! And a curious monkey spots it…':'');
+}
+// second trip to the roof: the monkey looks into the hole, rolls the ball over and pushes it in
+const CUT2_A=61.9,CUT2_D=4.2;
+const plop=Q('text',{'text-anchor':'middle','font-size':24,'font-weight':900,fill:'#e8352b',stroke:'#fff','stroke-width':1,'font-family':FONT,opacity:0});plop.textContent='PLOP!';
+const hm1=bubble(0,0,92,'HMMM?',16,w4),hm2=bubble(0,0,160,'ONE LAST PUSH…',14,w4);
+const smell=Array.from({length:4},()=>Q('circle',{r:4,fill:'#fff3c2',stroke:'#e6c46a','stroke-width':1,opacity:0}));
+const K5=[[0,2.4,390,178],[1.4,2.6,400,178],[2.8,3.1,360,182],[3.4,3.6,338,186],[4.2,14,330,192],[8,14,330,192]];
+function cutaway2(cs){
+  if(cs<0)return;
+  s4.style.display='';
+  const cl=(v,a,b)=>Math.min(1,Math.max(0,(v-a)/(b-a)));
+  let i=0;while(i<K5.length-2&&cs>=K5[i+1][0])i++;
+  const a=K5[i],b=K5[i+1],e0=cl(cs,a[0],b[0]),e=e0*e0*(3-2*e0),m=j=>a[j]+(b[j]-a[j])*e;
+  w4.setAttribute('transform',`translate(400,225) scale(${m(1)}) translate(${-m(2)},${-m(3)})`);
+  pig.setAttribute('opacity',0);board.setAttribute('transform','');thud.setAttribute('opacity',0);stuck.setAttribute('opacity',0);cb1.setAttribute('opacity',0);cb2.setAttribute('opacity',0);speed4.forEach(l=>l.setAttribute('opacity',0));
+  bulbs4.forEach((bb,k)=>bb.setAttribute('fill',(Math.floor(cs*4)+k)%2?'#fff3a0':'#ff9a3c'));
+  let mx=372,my=176,mr=0,bx=440,by=184,bs=.8,bo=1,br=0;
+  if(cs<1.4){mr=-28+Math.sin(cs*5)*4}
+  else if(cs<1.8){const u=(cs-1.4)/.4;mx=372+100*u;my=176-Math.abs(Math.sin(cs*16))*4}
+  else if(cs<2.8){const u=(cs-1.8),e2=u*u*(3-2*u);bx=440-90*e2;br=-e2*500;mx=bx+34;my=176+Math.sin(cs*22)*1.5;mr=-10}
+  else if(cs<3.3){bx=350+Math.sin(cs*30)*2;br=-500;mx=384;mr=-18+Math.sin(cs*9)*3}
+  else if(cs<3.8){const u=(cs-3.3)/.5;bx=350-20*u;by=184+8*u;bs=.8*(1-.8*u);bo=1-cl(u,.6,1);br=-500-u*300;mx=384-16*u;mr=-35}
+  else{bo=0;mx=368;mr=-35}
+  mk4.setAttribute('opacity',1);mk4.setAttribute('transform',`translate(${mx},${my}) rotate(${mr}) scale(1.1)`);
+  ball4.setAttribute('transform',`translate(${bx},${by}) scale(${bs}) rotate(${br})`);ball4.setAttribute('opacity',bo);
+  hm1.setAttribute('transform',`translate(${mx},126)`);hm1.setAttribute('opacity',cs>=.3&&cs<1.35?1:0);
+  hm2.setAttribute('transform',`translate(${mx+10},126)`);hm2.setAttribute('opacity',cs>=2.8&&cs<3.5?1:0);
+  plop.setAttribute('x',330);plop.setAttribute('y',168-10*Math.max(0,cs-3.6));plop.setAttribute('opacity',cs>=3.6&&cs<4.2?1:0);
+  smell.forEach((c,k)=>{const u=(cs*.8+k*.25)%1;c.setAttribute('cx',330+(k-1.5)*6+Math.sin(cs*5+k)*3);c.setAttribute('cy',186-u*40);c.setAttribute('opacity',cs<3.8?.9*(1-u):0)});
+  fl4.setAttribute('fill',cs>3.7?'#000':'#fff');fl4.setAttribute('opacity',cs<3.7?(cs<.25?1-cs/.25:0):cl(cs,3.7,4.15));
+  setCap(cs<1.4?'On the roof, the monkey peers down into the hole…':cs<2.8?'He rolls the ball across the roof…':'One last push… and the ball drops in!');
+}
 // ball timeline
 const HF=245,JF=555;
 const segs=[
@@ -449,7 +590,7 @@ const segs=[
  {t:12.6,d:1.1,a:[JF,392],b:[410,288],h:40,f:'J'},{t:13.7,d:.9,a:[410,288],b:[470,392],h:50}];
 // camera: time, zoom, focus x, focus y, tilt
 const K=[[0,1.1,400,240,0],[3,1.3,420,310,-2],[4.7,1.35,520,290,1],[6.5,1.15,400,230,2],[8,1.5,320,260,-3],[9.6,1.9,580,270,3],[12.4,1.3,480,300,0],[13.6,2,420,300,-3],[16,2.1,400,305,2],[18,1.3,400,260,0],[19.4,1.5,600,300,-2],[21,1.4,480,300,2],[22.6,1.4,400,300,-1],[24.3,2.2,300,270,-3],[25.6,1.5,150,300,0],[27,1.15,330,270,2],[28.4,1.3,430,340,0],[29.4,20,470,392,0],[30,20,470,392,0]];
-const LOOP=66,cam=document.getElementById('cam');
+const LOOP=70,cam=document.getElementById('cam');
 function render(t){
   // camera
   let i=0;while(i<K.length-2&&t>=K[i+1][0])i++;
@@ -477,7 +618,7 @@ function render(t){
   const arms=(o,l,r)=>{o.armL.setAttribute('transform',`translate(-23,-104) rotate(${l})`);o.armR.setAttribute('transform',`translate(23,-104) rotate(${r})`)};
   const bob=(o,y,hr)=>{o.b.setAttribute('transform',`translate(0,${y})`);o.head.setAttribute('transform',`translate(0,-132) rotate(${hr||0})`)};
   if(t<9.3){bob(H,idle);arms(H,12+sw,-12-sw);mood(H,'happy')}
-  else if(t<13.7){bob(H,0);arms(H,40,-40);mood(H,'worried')}
+  else if(t<13.7){const vic=t<10.7;bob(H,vic?-Math.abs(Math.sin(t*12))*8:0);arms(H,vic?150:40,vic?-150:-40);mood(H,vic?'happy':'worried')}
   else if(t<20.8){bob(H,0);arms(H,140,-140);mood(H,'worried')}
   if(t<9.3){bob(J,idle);arms(J,12-sw,-12+sw);mood(J,'happy')}
   else if(t<12.4){const j=Math.sin(t*30)*6;bob(J,-Math.abs(Math.sin(t*9))*6,Math.sin(t*25)*4);arms(J,150+j,-150-j);mood(J,'angry')}
@@ -557,12 +698,16 @@ function render(t){
   steam.forEach((c,n)=>{const p=(t*1.2+n/3)%1,on=t>=9.3&&t<12.4;c.setAttribute('cx',580+(n-1)*16);c.setAttribute('cy',255-p*32);c.setAttribute('opacity',on?(1-p)*.9:0);c.setAttribute('r',4+p*5)});
   const q=(t*1.5)%1;sweat.setAttribute('transform',`translate(238,${262+q*18})`);sweat.setAttribute('opacity',t>=9.3?1-q:0);
   bonk.setAttribute('opacity',t>=13.7&&t<14.3?1:0);
-  bJ.setAttribute('opacity',t>=9.5&&t<12.4?1:0);bH.setAttribute('opacity',t>=10.8&&t<12.4?1:0);
+  bJ.setAttribute('opacity',t>=9.5&&t<12.4?1:0);bH.setAttribute('opacity',t>=10.8&&t<12.4?1:0);bGo.setAttribute('opacity',t>=9.2&&t<10.7?1:0);
   bD.setAttribute('opacity',t>=13.9&&t<15.2?1:0);bJ2.setAttribute('opacity',t>=14.3&&t<17.5?1:0);bR.setAttribute('opacity',t>=14.5&&t<18?1:0);
-  scene2(t);trans(t);
+  scene2(t);trans(t);captionFor(t);
 }
 let start=performance.now();
-function frame(now){render(((now-start)/1000)%LOOP);requestAnimationFrame(frame)}
+function frame(now){
+  const rt=((now-start)/1000)%(LOOP+CUT_D+CUT2_D),CS=[[CUT_A,CUT_D],[CUT2_A,CUT2_D]];let off=0,st=rt,ci=-1,cs=0;
+  for(let k=0;k<2;k++){const a=CS[k][0],d=CS[k][1];if(rt>=a+off&&rt<a+off+d){st=a;ci=k;cs=rt-a-off;break}if(rt>=a+off+d)off+=d;else break}
+  if(ci<0)st=rt-off;
+  render(st);cutaway(ci===0?cs:-1);cutaway2(ci===1?cs:-1);requestAnimationFrame(frame)}
 document.getElementById('replay').addEventListener('click',()=>{start=performance.now()});
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){render(15)}else{requestAnimationFrame(frame)}
 </script>
